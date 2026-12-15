@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>確定申告は必要？副業・掛け持ちの20万円判定ツール【2026年分】｜Lumière Conseil</title>
+<meta name="description" content="会社員・パートの副業や掛け持ちで、2026年分の所得税の確定申告が必要かを国税庁の条件に沿って確認できます。住民税の申告の要否も表示。無料・登録不要。">
+<link rel="canonical" href="https://lumiereconseil.github.io/kakuteishinkoku.html">
+<meta property="og:title" content="確定申告は必要？副業・掛け持ちの20万円判定ツール【2026年分】">
+<meta property="og:description" content="勤務先の数と副業の金額を入れるだけで、確定申告と住民税の申告の要否を確認できます。無料・登録不要。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lumiereconseil.github.io/kakuteishinkoku.html">
+<style>
+:root{--navy:#1f3864;--gold:#8c6d46;--ink:#1f2733;--sub:#5a6472;--line:#d9dee6;--bg:#f6f7f9}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font:17px/1.8 "Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{background:var(--navy);color:#fff;padding:44px 0 48px}
+header p{margin:0 0 8px;max-width:38em}
+.brand{font-size:15px;color:#e2c496}
+h1{font-size:clamp(27px,5vw,40px);line-height:1.4;margin:0 0 14px;text-wrap:balance}
+h2{font-size:24px;line-height:1.5;margin:0 0 14px;color:var(--navy)}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+label{display:block;font-size:15px;margin:0 0 12px}
+label span{display:block;color:var(--sub)}
+input,select{width:100%;font:inherit;padding:9px 12px;border:1px solid #9aa4b2;border-radius:6px;background:#fff;color:var(--ink);min-height:46px}
+input:focus,select:focus,a:focus-visible{outline:3px solid #b9924f;outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.out{background:var(--bg);border-radius:10px;padding:24px;align-self:start;position:sticky;top:16px}
+.out dt{font-size:15px;color:var(--sub)}
+.out dd{margin:0 0 14px;font-size:30px;font-weight:700;color:var(--navy);line-height:1.35;font-variant-numeric:tabular-nums}
+.note{font-size:15px;color:var(--sub)}
+ul{padding-left:1.3em}li{margin:6px 0}
+a{color:#1d4f9c}
+.btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;padding:13px 24px;border-radius:8px;font-weight:700}
+.btn:hover{background:#162a4c}
+footer{padding:28px 0 48px;font-size:15px;color:var(--sub)}
+@media(max-width:720px){.calc{grid-template-columns:1fr}.out{position:static}}
+fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
+legend{font-weight:700;color:var(--navy);padding:0;margin-bottom:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;font-size:16px;margin:0 0 8px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;cursor:pointer}
+.opt input{width:20px;height:20px;min-height:0;flex:none;margin:5px 0 0;accent-color:var(--navy)}
+.out h3{margin:0 0 10px;font-size:23px;line-height:1.45;color:var(--navy)}
+.out p{margin:0 0 12px;font-size:16px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="brand">Lumière Conseil</p>
+<h1>副業・掛け持ちの確定申告、必要かどうか確認する</h1>
+<p>会社員・パート・アルバイトの方の2026年分（令和8年分）が対象です。国税庁の条件に沿って確認します。無料で、登録はいりません。入力した内容は送信されません。</p>
+</div></header>
+<main>
+<section><div class="wrap">
+<h2>質問に答える</h2>
+<div class="calc">
+<form id="f" onsubmit="return false">
+<fieldset><legend>1. 2026年に給与をもらった勤務先の数</legend>
+<label class="opt"><input type="radio" name="n" value="1" checked>1か所</label>
+<label class="opt"><input type="radio" name="n" value="2">2か所以上（掛け持ち、転職を含む）</label></fieldset>
+<fieldset><legend>2. 主な勤務先で年末調整を受けましたか</legend>
+<label class="opt"><input type="radio" name="y" value="1" checked>受けた（受ける予定）</label>
+<label class="opt"><input type="radio" name="y" value="0">受けていない</label></fieldset>
+<label>3. 給与の年収の合計（円、手取りではなく支払金額）<input id="sal" type="number" inputmode="numeric" min="0" placeholder="例：3000000"></label>
+<div id="multi" hidden>
+<label>年末調整に含まれなかった給与の収入（円）<span>掛け持ち先など。前の職場の分を今の会社で合わせて年末調整したときは含めません</span><input id="un" type="number" inputmode="numeric" min="0" placeholder="例：150000"></label>
+<label>所得控除の合計（円、分かる場合）<span>社会保険料控除・配偶者控除・扶養控除など。基礎控除・医療費控除・寄附金控除・雑損控除は除きます</span><input id="ded" type="number" inputmode="numeric" min="0" placeholder="例：400000"></label>
+</div>
+<fieldset><legend>4. 給与以外の副業（業務委託、フリマ販売の仕事など）</legend>
+<div class="two">
+<label>年間の収入（円）<input id="rev" type="number" inputmode="numeric" min="0" placeholder="例：400000"></label>
+<label>必要経費（円）<input id="exp" type="number" inputmode="numeric" min="0" placeholder="例：150000"></label>
+</div>
+<label>そのほかの所得（円、家賃・年金など）<span>給与と退職金は除きます</span><input id="oth" type="number" inputmode="numeric" min="0" placeholder="なければ空欄"></label></fieldset>
+<fieldset><legend>5. 当てはまるものを選ぶ</legend>
+<label class="opt"><input type="checkbox" id="sp">同族会社の役員やその親族などで、その会社から給与のほかに貸付金の利子や賃貸料ももらっている／災害減免法で給与の源泉徴収の猶予や還付を受けた／源泉徴収の義務がない相手から給与をもらっている</label>
+<label class="opt"><input type="checkbox" id="rt">退職金をもらい、会社に「退職所得の受給に関する申告書」を出していない</label>
+<label class="opt"><input type="checkbox" id="rf">医療費控除、1年目の住宅ローン控除、年末調整で出し忘れた控除がある</label>
+<label class="opt"><input type="checkbox" id="os">ふるさと納税でワンストップ特例を申請した</label></fieldset>
+</form>
+<div class="out" aria-live="polite"><h3 id="h"></h3><div id="b"></div></div>
+</div>
+<p class="note">副業の所得＝収入−必要経費（赤字のときは0円として計算）。雑所得の副業を想定しています。事業所得や不動産所得に赤字がある方は、計算が変わるため対象外です。源泉分離課税の預貯金の利子や、申告しないことを選んだ上場株式の配当などは含めません。結果は一般的な条件に沿った目安です。最終的な判断は、税務署・市区町村・税理士に確認してください。</p>
+</div></section>
+<section><div class="wrap">
+<h2>判定に使った条件</h2>
+<ul>
+<li>給与の年間収入金額が2,000万円を超える人は、確定申告が必要です。</li>
+<li>給与が1か所の人は、給与所得と退職所得を除く所得の合計が20万円を超えると必要です。</li>
+<li>給与が2か所以上の人は、年末調整されなかった給与の<strong>収入</strong>と、そのほかの<strong>所得</strong>の合計が20万円を超えると必要です。</li>
+<li>2か所以上でも、給与収入の合計から所得控除（基礎控除などを除く）を引いた額が150万円以下で、そのほかの所得が20万円以下なら、申告は不要です。</li>
+<li>上の条件に当てはまっても、計算すると税金が戻る人は、申告が必要な人から除かれます。</li>
+<li>20万円以下で所得税の申告が不要な場合も、住民税の申告は別に必要です。確定申告をした人は、住民税の申告は不要です。</li>
+</ul>
+<p>2026年分の確定申告は、2027年2月16日から3月15日までです。税金が戻る人の還付申告は、2027年1月1日から5年間できます。</p>
+<p class="note">出典：国税庁「<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm">No.1900 給与所得者で確定申告が必要な人</a>」「<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2030.htm">No.2030 還付申告</a>」、神戸市「<a href="https://faq.city.kobe.lg.jp/faq/show/12317?site_domain=default">副業の所得と申告の必要</a>」。2026年12月時点の情報です。</p>
+</div></section>
+<section><div class="wrap">
+<h2>申告が必要だった方へ</h2>
+<p>「副業がある会社員の確定申告 準備キット【2026年分】」は、3月15日までの準備スケジュール、集める書類のチェックリスト、源泉徴収票を頼む文例3つ、副業の記録の付け方、納付方法をまとめたnoteの有料記事です。</p>
+<p><a class="btn" href="https://note.com/lumiereconseil/n/naf07b87b4d09">キットの無料部分を読む（全文980円）</a></p>
+<p class="note">個別の税務相談は含みません。</p>
+<h2 style="margin-top:36px">関連する無料の解説</h2>
+<ul>
+<li><a href="https://note.com/lumiereconseil/n/nfdd281ce0ffe">副業の赤字で税金は戻る？</a></li>
+<li><a href="https://note.com/lumiereconseil/n/n1d1eb19be868">ふるさと納税のワンストップ特例は確定申告すると無効に？</a></li>
+<li><a href="https://note.com/lumiereconseil/n/n956a8f0aa8d1">確定申告はいつから？2026年分の期間</a></li>
+</ul>
+</div></section>
+</main>
+<footer><div class="wrap">運営：Lumière Conseil（<a href="https://note.com/lumiereconseil">note</a>）。このページはAIを使って作成しています。<a href="https://lumiereconseil.github.io/">副業の損益計算ツール</a>もあります。</div></footer>
+<script>
+const $=i=>document.getElementById(i),v=i=>Math.max(0,Number($(i).value)||0),y=n=>Math.round(n).toLocaleString('ja-JP')+'円',r=n=>document.querySelector('input[name='+n+']:checked').value;
+function judge(d){
+ const other=Math.max(0,d.rev-d.exp)+d.oth,T=200000;
+ let k,t,m=[];
+ const total=d.n>1?d.un+other:other;
+ if(d.sp){k='need';t='原則、確定申告が必要です';m.push('5番の1つ目に当てはまる方は、20万円以下でも申告が必要とされています。');}
+ else if(d.sal>20000000){k='need';t='原則、確定申告が必要です';m.push('給与の年間収入が2,000万円を超えています。');}
+ else if(!d.y&&!(d.n===1&&other>T)){k='ask';t='この条件だけでは判定できません';m.push('年末調整を受けていない場合は、税金の精算が済んでいません。確定申告で税金が戻ることも、納めることもあります。源泉徴収票を用意して、税務署に確認してください。');}
+ else if(d.n>1&&d.ded!==null&&d.sal>0&&d.sal-d.ded<=1500000&&other<=T){k='no';t='所得税の確定申告は原則不要です';m.push('給与収入の合計から所得控除を引いた額が'+y(Math.max(0,d.sal-d.ded))+'（150万円以下）で、給与以外の所得が'+y(other)+'（20万円以下）です。');}
+ else if(total>T){k='need';t='原則、確定申告が必要です';m.push((d.n>1?'年末調整されなかった給与の収入と、給与以外の所得の合計':'給与以外の所得')+'が'+y(total)+'で、20万円を超えています。');
+  if(d.n>1&&other<=T&&(d.ded===null||!d.sal))m.push('給与の年収と所得控除の合計を入力すると、申告が不要になる例外に当たるかも確認できます。');}
+ else{k='no';t='所得税の確定申告は原則不要です';m.push((d.n>1?'年末調整されなかった給与の収入と、給与以外の所得の合計':'給与以外の所得')+'が'+y(total)+'で、20万円以下です。');}
+ if(k==='no'&&total>0)m.push('ただし、住民税の申告は別に必要です。お住まいの市区町村に確認してください。');
+ if(d.rt&&k!=='need')m.push('退職金は、正しい税額が引かれた額より多い場合、申告が必要です。少ない場合は、申告で差額が戻ります。');
+ if(d.rf&&k!=='need')m.push('控除の申告で税金が戻る可能性があります。還付申告は2027年1月1日からできます。申告するときは、20万円以下の副業の所得も一緒に書きます。');
+ if(d.os)m.push(k==='need'?'確定申告をすると、ワンストップ特例は使えなくなります。ふるさと納税の分も確定申告に入れてください。':'確定申告をする場合は、ワンストップ特例が使えなくなります。ふるさと納税の分も申告に入れてください。住民税の申告だけをする場合の扱いは、市区町村に確認してください。');
+ if(k==='need'){m.push('期間は2027年2月16日から3月15日までです。');if(!d.sp)m.push('計算すると税金が戻る人は、申告の義務の対象からは外れます。年収が低い方などは、税額を計算してから判断してください。');}
+ return{k,t,m};
+}
+function run(){const n=+r('n');$('multi').hidden=n<2;
+ const R=judge({n,y:+r('y'),sal:v('sal'),un:v('un'),ded:$('ded').value===''?null:v('ded'),rev:v('rev'),exp:v('exp'),oth:v('oth'),sp:$('sp').checked,rt:$('rt').checked,rf:$('rf').checked,os:$('os').checked});
+ $('h').textContent=R.t;$('b').replaceChildren(...R.m.map(x=>{const p=document.createElement('p');p.textContent=x;return p}));}
+$('f').addEventListener('input',run);run();
+</script>
+</body>
+</html>
