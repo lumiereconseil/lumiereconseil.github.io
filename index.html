@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>副業の損益計算ツール｜何件で元が取れる？時給はいくら？｜Lumière Conseil</title>
-<meta name="description" content="草刈り、買い物の付き添い、出品の手伝いなど、小さな商売の粗利・元を取る件数・時給換算を無料で計算できます。登録不要。数字は入力した条件での試算で、収入を約束するものではありません。">
+<meta name="description" content="草刈り、雪かき、空き家の見回り、家具の組み立てなど10業種の計算例つき。小さな商売の粗利・元を取る件数・時給換算を無料で計算できます。登録不要。数字は入力した条件での試算で、収入を約束するものではありません。">
 <link rel="canonical" href="https://lumiereconseil.github.io/">
 <meta property="og:title" content="副業の損益計算ツール｜何件で元が取れる？">
 <meta property="og:description" content="値段・費用・時間を入れるだけで、粗利、3か月で元を取る件数、時給換算を計算します。無料・登録不要。">
@@ -36,6 +36,10 @@ a{color:#1d4f9c}
 .btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;padding:13px 24px;border-radius:8px;font-weight:700}
 .btn:hover{background:#162a4c}
 footer{padding:28px 0 48px;font-size:15px;color:var(--sub)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:620px;font-size:16px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}thead th{font-size:15px;color:var(--sub);font-weight:400}
+td button{font:inherit;color:#1d4f9c;background:none;border:0;padding:6px 0;text-decoration:underline;cursor:pointer;text-align:left}td button:focus-visible{outline:3px solid #b9924f}
 @media(max-width:720px){.calc{grid-template-columns:1fr}.out{position:static}}
 </style>
 </head>
@@ -51,7 +55,7 @@ footer{padding:28px 0 48px;font-size:15px;color:var(--sub)}
 <div class="calc">
 <form id="f" onsubmit="return false">
 <label>計算例を選ぶ（数字はすべて仮定です）
-<select id="p"><option value="0">庭の草刈り</option><option value="1">出品の手伝い（時間制）</option><option value="2">自分で入力する</option></select></label>
+<select id="p"><option value="0">庭の草刈り</option><option value="1">出品の手伝い（時間制）</option><option value="2">買い物の付き添い（現地集合）</option><option value="3">空き家の見回り（外観のみ）</option><option value="4">スマホ操作の手伝い</option><option value="5">家具の組み立て</option><option value="6">出張撮影</option><option value="7">手作り菓子の販売（1回の出店）</option><option value="8">雪かき</option><option value="9">お墓の掃除</option><option value="x">自分で入力する</option></select></label>
 <div class="two">
 <label>1件の値段（円）<input id="price" type="number" inputmode="numeric" min="0"></label>
 <label>材料・燃料（円）<input id="mat" type="number" inputmode="numeric" min="0"></label>
@@ -69,9 +73,15 @@ footer{padding:28px 0 48px;font-size:15px;color:var(--sub)}
 <dt>時給換算</dt><dd id="o3"></dd>
 </dl>
 <p class="note" id="msg"></p>
+<p class="note" id="tip"></p>
 </div>
 </div>
 <p class="note">粗利＝値段−材料・燃料−移動費−手数料。元を取る件数＝（初期費用＋毎月の固定費×3）÷粗利（切り上げ）。時給換算＝粗利÷時間。集客の時間、税金、キャンセルは含みません。結果は試算で、収入の見込みではありません。</p>
+</div></section>
+<section><div class="wrap">
+<h2>10業種の計算例を比べる</h2>
+<p>同じ式で計算した比較です。値段も費用も仮定の数字で、相場や収入の見込みではありません。業種名を押すと、上の計算欄に数字が入ります。</p>
+<div class="tw"><table><thead><tr><th scope="col">業種</th><th scope="col">1件の値段</th><th scope="col">1件の粗利</th><th scope="col">元を取る件数</th><th scope="col">時給換算</th></tr></thead><tbody id="tb"></tbody></table></div>
 </div></section>
 <section><div class="wrap">
 <h2>始める前に、許可と規約を確認する</h2>
@@ -101,15 +111,20 @@ footer{padding:28px 0 48px;font-size:15px;color:var(--sub)}
 </main>
 <footer><div class="wrap">運営：Lumière Conseil（<a href="https://note.com/lumiereconseil">note</a>）。このページはAIを使って作成しています。許可や規約は変わることがあるため、始める前に各窓口で確認してください。高額な契約を迫られたときは、消費者ホットライン188に相談できます。</div></footer>
 <script>
-const K=['price','mat','trip','fee','init','fix','hour'],P=[[6000,500,500,0,30000,1500,3],[4000,0,400,0,10000,500,3]],$=i=>document.getElementById(i),y=n=>Math.round(n).toLocaleString('ja-JP')+'円';
-function calc(){const v=Object.fromEntries(K.map(k=>[k,Math.max(0,Number($(k).value)||0)])),g=v.price-v.mat-v.trip-v.fee;
-$('o1').textContent=y(g);
-$('o2').textContent=g>0?Math.ceil((v.init+v.fix*3)/g).toLocaleString('ja-JP')+'件':'取れません';
-$('o3').textContent=v.hour>0?y(g/v.hour):'時間を入力';
-$('msg').textContent=g>0?'時給換算がお住まいの地域の最低賃金を下回るなら、値段か時間を見直す目安になります。':'1件ごとに赤字か、利益が出ない条件です。値段か費用を見直してください。';}
-function set(i){if(P[i])K.forEach((k,n)=>$(k).value=P[i][n]);calc();}
-$('p').addEventListener('change',e=>set(+e.target.value));
-K.forEach(k=>$(k).addEventListener('input',()=>{$('p').value='2';calc();}));
+const D=[["庭の草刈り", [6000, 500, 500, 0, 30000, 1500, 3], "刈った草を有料で運ぶ場合は、先に市町村へ確認します。", "https://note.com/lumiereconseil/n/n832170bae47a"], ["出品の手伝い（時間制）", [4000, 0, 400, 0, 10000, 500, 3], "預かって売る形は、古物商の許可と、利用するサービスの規約を先に確認します。", "https://note.com/lumiereconseil/n/ne8b19fa08e34"], ["買い物の付き添い（現地集合）", [4500, 0, 400, 0, 5000, 1000, 3], "自分の車に乗せて運賃をもらう形は、先に運輸支局へ確認します。", "https://note.com/lumiereconseil/n/n951dc655a15d"], ["空き家の見回り（外観のみ）", [3000, 0, 600, 0, 5000, 1000, 1.5], "防犯の警戒を請け負うと警備業に当たる可能性があるため、警察署へ確認します。", "akiya.html"], ["スマホ操作の手伝い", [3000, 0, 400, 0, 5000, 1000, 1.5], "パスワードや暗証番号は聞かず、銀行や決済の操作は受けないようにします。", "sumaho.html"], ["家具の組み立て", [7000, 200, 600, 0, 15000, 1500, 3], "コンセントの増設などの電気工事には資格が必要です。", "kagu.html"], ["出張撮影", [12000, 0, 1000, 2400, 30000, 2000, 6], "撮影後の修整の時間も入れて計算します。機材を持っている前提の例です。", "shashin.html"], ["手作り菓子の販売（1回の出店）", [15000, 6000, 1000, 2000, 60000, 5000, 10], "菓子を作って売るには営業許可が必要です。設備の費用は大きく変わるため、保健所に確認します。", "okashi.html"], ["雪かき", [5000, 200, 500, 0, 15000, 1500, 2.5], "屋根の雪下ろしは転落の危険が大きいため、この例は地面の雪かきだけです。", ""], ["お墓の掃除", [8000, 500, 1000, 0, 8000, 1000, 3], "墓地の管理者に、代行の作業や写真撮影をしてよいかを先に確認します。", ""]];
+const K=['price','mat','trip','fee','init','fix','hour'],$=i=>document.getElementById(i),y=n=>Math.round(n).toLocaleString('ja-JP')+'円';
+function res(v){const g=v[0]-v[1]-v[2]-v[3];return{g,n:g>0?Math.ceil((v[4]+v[5]*3)/g):null,h:v[6]>0?g/v[6]:null};}
+function calc(){const r=res(K.map(k=>Math.max(0,Number($(k).value)||0)));
+$('o1').textContent=y(r.g);
+$('o2').textContent=r.n===null?'取れません':r.n.toLocaleString('ja-JP')+'件';
+$('o3').textContent=r.h===null?'時間を入力':y(r.h);
+$('msg').textContent=r.g>0?'時給換算がお住まいの地域の最低賃金を下回るなら、値段か時間を見直す目安になります。':'1件ごとに赤字か、利益が出ない条件です。値段か費用を見直してください。';}
+function tip(d){const t=$('tip');t.textContent=d?'始める前に：'+d[2]:'';if(d&&d[3]){const a=document.createElement('a');a.href=d[3];a.textContent='確認先を読む（無料）';t.append(a);}}
+function set(i){const d=D[i];if(d)K.forEach((k,n)=>$(k).value=d[1][n]);tip(d);calc();}
+$('p').addEventListener('change',e=>set(e.target.value));
+K.forEach(k=>$(k).addEventListener('input',()=>{$('p').value='x';calc();}));
+D.forEach((d,i)=>{const r=res(d[1]),tr=document.createElement('tr'),b=document.createElement('button');b.type='button';b.textContent=d[0];b.onclick=()=>{$('p').value=i;set(i);$('f').scrollIntoView({block:'center'});};
+[b,y(d[1][0]),y(r.g),r.n+'件',y(r.h)].forEach(c=>{const td=document.createElement('td');td.append(c);tr.append(td);});$('tb').append(tr);});
 set(0);
 </script>
 </body>
