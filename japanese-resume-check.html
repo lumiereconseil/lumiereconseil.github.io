@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Japanese Resume Checker: free 履歴書 and 職務経歴書 check | Lumière Conseil</title>
+<meta name="description" content="Paste your 履歴書 or 職務経歴書 and see what a Japanese HR reader would mark: missing 以上, mixed calendars, 御社 and 貴社, AI leftovers. Free, no sign-up, nothing is uploaded.">
+<link rel="canonical" href="https://lumiereconseil.github.io/japanese-resume-check.html">
+<meta property="og:title" content="Free Japanese resume checker for 履歴書 and 職務経歴書">
+<meta property="og:description" content="Did AI or a translator write your Japanese resume? Paste it and see the marks before an employer does. Nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lumiereconseil.github.io/japanese-resume-check.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Japanese Resume Checker","url":"https://lumiereconseil.github.io/japanese-resume-check.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}</script>
+<style>
+:root{--navy:#1f3864;--red:#c0281f;--ink:#1f2733;--sub:#566070;--line:#d6dbe3;--soft:#f3f5f8}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font:17px/1.65 "Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header{padding:28px 0 36px}
+.brand{font-size:15px;color:var(--navy);font-weight:600;margin:0 0 36px}
+h1{font-size:clamp(30px,5.2vw,48px);line-height:1.15;letter-spacing:-.02em;margin:0 0 16px;max-width:17em;text-wrap:balance}
+h1 em{font-style:normal;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:4px;text-underline-offset:7px}
+h2{font-size:clamp(24px,3.4vw,31px);line-height:1.25;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
+h3{font-size:18px;margin:0 0 4px;line-height:1.4}
+p{margin:0 0 14px;max-width:40em}
+section{padding:52px 0;border-top:1px solid var(--line)}
+a{color:#1d4f9c}
+.sub{color:var(--sub)}.small{font-size:15px}
+.seg{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 12px;border:0;padding:0}
+.seg legend{padding:0;margin-bottom:6px;font-weight:600}
+.seg label{display:flex;align-items:center;gap:8px;min-height:36px;cursor:pointer}
+input[type=radio]{width:18px;height:18px;accent-color:var(--navy)}
+textarea{width:100%;min-height:240px;font:16px/1.8 "Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;padding:16px;border:1px solid #8d97a6;border-radius:6px;color:var(--ink);resize:vertical;background:#fff}
+textarea::placeholder{color:#6a7482}
+:focus-visible{outline:3px solid #6f93d1;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:14px 0 0}
+.btn{display:inline-block;font:inherit;font-weight:600;background:var(--navy);color:#fff;border:0;text-decoration:none;padding:13px 24px;border-radius:6px;cursor:pointer}
+.btn:hover{background:#162a4c}
+.link{font:inherit;background:none;border:0;color:#1d4f9c;text-decoration:underline;cursor:pointer;padding:8px 0}
+#res{margin-top:32px}
+#res>p.count{font-size:21px;font-weight:600}
+.item{padding:18px 0;border-top:1px solid var(--line)}
+.item p{margin:0 0 6px}
+.tag{font-size:15px;font-weight:600}.tag.fix{color:var(--red)}.tag.look{color:#7a5500}
+mark{background:none;color:var(--red);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;margin-right:16px;word-break:break-word}
+.doc{border:1px solid #aeb6c2;padding:clamp(18px,4vw,40px);background:#fff;box-shadow:0 10px 30px rgba(31,56,100,.09)}
+.doc .o{font-family:"Hiragino Mincho ProN","Noto Serif JP","Yu Mincho",serif;font-size:18px;line-height:1.9;margin:0 0 6px}
+.doc del{color:var(--red);text-decoration-thickness:2px}
+.doc .m{color:var(--red);margin:0 0 6px}
+.doc .n{margin:0 0 26px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.price{font-size:34px;font-weight:700;color:var(--navy);margin:0 0 2px;letter-spacing:-.01em}
+ul,ol{padding-left:1.25em;margin:0 0 16px}li{margin:7px 0;max-width:38em}
+details{border-top:1px solid var(--line);padding:14px 0}summary{font-weight:600;cursor:pointer;min-height:28px}details p{margin:10px 0 0}
+dl{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:10px 20px;margin:0;font-size:15px}dt{color:var(--sub)}dd{margin:0}
+footer{padding:32px 0 60px;border-top:1px solid var(--line)}
+@media(max-width:760px){.two{grid-template-columns:1fr;gap:28px}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:12px}section{padding:40px 0}.brand{margin-bottom:24px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="brand">Lumière Conseil</p>
+<h1>AI wrote your Japanese resume. Would a <em>Japanese HR reader</em> accept it?</h1>
+<p>Paste your 履歴書 or 職務経歴書 below. You will see the marks a careful reader would make, explained in English, with the correction to type.</p>
+<p class="sub">Free, no sign-up. The check runs inside your browser, so your text is never uploaded.</p>
+</div></header>
+<main>
+<section id="check" style="padding-top:36px"><div class="wrap">
+<fieldset class="seg"><legend>Which document is it?</legend>
+<label><input type="radio" name="t" value="rirekisho" checked> 履歴書 (rirekisho, the form)</label>
+<label><input type="radio" name="t" value="keirekisho"> 職務経歴書 (work history)</label></fieldset>
+<label for="tx" style="display:block;font-weight:600;margin-bottom:6px">Your Japanese text</label>
+<textarea id="tx" lang="ja" placeholder="履歴書&#10;2027年1月12日現在&#10;学歴&#10;…"></textarea>
+<div class="row"><button class="btn" id="go" type="button">Check my resume</button><button class="link" id="ex" type="button">Try it with an example</button></div>
+<div id="res" aria-live="polite"></div>
+</div></section>
+
+<section><div class="wrap two">
+<div><h2>What a program cannot tell you</h2>
+<p>This checker finds patterns. It cannot tell whether your story makes sense, whether a job title means the same thing in Japan, or whether your 志望動機 could have been sent to any company.</p>
+<p>One AI resume builder we looked at says in its own terms that it does not guarantee the accuracy of what the AI writes. Checking it is left to you, in a language you may still be learning.</p></div>
+<div><h2>Three things to check yourself</h2>
+<ul><li>Could you say every sentence aloud in an interview and explain it? If not, simplify it.</li>
+<li>Does each number match your certificate, contract or English resume?</li>
+<li>Would your 志望動機 still work with another company’s name in it? If yes, add a reason that fits only this one.</li></ul></div>
+</div></section>
+
+</main>
+<footer><div class="wrap small sub"><p>The checker follows common Japanese application conventions and the <a href="https://www.mhlw.go.jp/stf/newpage_kouseisaiyou030416.html">sample resume form of the Ministry of Health, Labour and Welfare</a>. Conventions vary by employer. If the employer gives you its own form or rules, follow those.</p>
+<p>More in English: <a href="https://note.com/lumiereconseil">Japan Work &amp; Travel Brief on note</a>, about tax and social insurance for people working in Japan. Questions or a wrong result: <a href="mailto:lumiere.conseil@outlook.com">lumiere.conseil@outlook.com</a></p><p>This page and the checker were made with AI tools. Lumière Conseil, December 2026.</p></div></footer>
+<script>
+// Rule engine for the Japanese resume checker. Runs only in the visitor's browser.
+function checkResume(raw, type) {
+  const t = raw.replace(/\r\n?/g, "\n");
+  const out = [];
+  const add = (level, title, why, fix, hits) => out.push({ level, title, why, fix, hits: (hits || []).slice(0, 4) });
+  const all = re => [...t.matchAll(re)].map(m => m[0].trim());
+  const ctx = re => [...t.matchAll(re)].map(m => {
+    const s = Math.max(0, m.index - 8), e = Math.min(t.length, m.index + m[0].length + 8);
+    return t.slice(s, e).replace(/\n/g, " ").trim();
+  });
+  const isR = type === "rirekisho";
+
+  // 1 calendars
+  const era = all(/(?:昭和|平成|令和)\s*(?:元|[0-9０-９]{1,2})\s*年/g);
+  const west = all(/(?:19|20)[0-9]{2}\s*年|(?:１９|２０)[０-９]{2}\s*年/g);
+  const both = /(?:19|20)[0-9]{2}\s*年?\s*[（(]\s*(?:昭和|平成|令和)/.test(t) || /(?:昭和|平成|令和)\s*(?:元|[0-9]{1,2})\s*年\s*[（(]\s*(?:19|20)[0-9]{2}/.test(t);
+  if (era.length && west.length && !both)
+    add("fix", "Two calendar systems in one document", "You use both Japanese era years (令和) and Western years. Readers have to convert dates to follow your history.", "Pick one and use it everywhere, including the date at the top and your work history document.", [era[0], west[0]]);
+
+  // 2 impossible era years
+  const lim = { 昭和: [1, 64], 平成: [1, 31], 令和: [1, new Date().getFullYear() - 2018 + 1] };
+  const bad = [...t.matchAll(/(昭和|平成|令和)\s*([0-9]{1,2})\s*年/g)].filter(m => +m[2] < lim[m[1]][0] || +m[2] > lim[m[1]][1]).map(m => m[0]);
+  if (bad.length) add("fix", "This era year looks wrong", "Heisei ended at 31 and Showa at 64. Reiwa 8 is 2026 and Reiwa 9 is 2027.", "Convert again. Reiwa: subtract 2018 from the Western year. Heisei: subtract 1988.", bad);
+
+  const bm = [...t.matchAll(/([0-9]{1,2})\s*月/g)].filter(m => (+m[1] < 1 || +m[1] > 12) && !/[かヶカケ]/.test(t[m.index + m[1].length] || "")).map(m => m[0]);
+  if (bm.length) add("fix", "This month does not exist", "A month outside 1 to 12 makes the whole history look unchecked.", "Check the date against your certificate or contract.", bm);
+
+  // 3 closing marks
+  if (isR) {
+    if (/職\s*歴/.test(t) && !/(?:^|\n)[\s　]*以[\s　]*上[\s　]*(?:\n|$)/.test(t))
+      add("fix", "No closing 以上 after your work history", "By convention the history section ends with 以上, right-aligned on its own line. Without it, the list can look unfinished.", "Add 以上 on a new line after the last entry.");
+    const last = [...t.matchAll(/入社|入職/g)].pop();
+    if (last) {
+      const rest = t.slice(last.index);
+      if (!/退社|退職|現在に至る|在職中|在籍中|契約期間満了/.test(rest))
+        add("fix", "Your last job has no ending", "The last 入社 line is not followed by a leaving line or by 現在に至る, so the reader cannot tell whether you still work there.", "Still employed: add 現在に至る. Already left: add the month and 一身上の都合により退職 (or the reason that is true for you).", [ctx(/入社|入職/g).pop()]);
+    }
+    if (!/現在/.test(t.slice(0, 400)))
+      add("look", "No “as of” date near the top", "The Ministry of Health, Labour and Welfare sample form has a date line that ends in 現在.", "Write the date you submit it, for example 2027年1月12日現在.");
+    if (/職歴/.test(t) && !/学歴/.test(t))
+      add("look", "学歴 heading not found", "Education and work history are normally listed under two separate headings, 学歴 first.", "Add a 学歴 heading, then your schools, then 職歴.");
+  }
+
+  // 4 company honorific
+  if (/御社/.test(t)) add("fix", "御社 is the spoken form", "Both words mean “your company”. 御社 is used when speaking, 貴社 in writing.", "Change 御社 to 貴社 in documents. Keep 御社 for the interview.", ctx(/御社/g));
+
+  // 5 style mix
+  const desu = all(/(?:です|ます|ました|ません|でした)(?=[。\n]|$)/g).length;
+  const da = all(/(?:である|だった|(?<![んい])だ|(?<!ま)した|(?<!ま)する|できる)(?=。)/g).length;
+  if (desu >= 2 && da >= 2)
+    add("fix", "Two writing styles are mixed", `About ${desu} sentences end politely (です・ます) and ${da} end in the plain style (だ・した・である). This is common when text from several AI answers is joined.`, "Use です・ます for 志望動機 and 自己PR. Bullet points in a 職務経歴書 may end in nouns.");
+
+  // 6 first person
+  const casual = all(/僕|俺|あたし|(?<!私)わたし(?!た)/g);
+  if (casual.length) add("fix", "Casual word for “I”", "僕, 俺 and わたし read as casual in an application.", "Use 私, or drop the subject. Japanese usually does not need it.", ctx(/僕|俺|あたし|わたし/g));
+  const wa = all(/私は/g).length;
+  if (wa >= 5) add("look", `私は appears ${wa} times`, "English needs “I” in every sentence. Japanese does not, and repeating it is a typical sign of translated text.", "Delete most of them and read it again. The meaning rarely changes.");
+
+  // 7 casual words
+  const cas = ctx(/すごく|とても頑張|頑張りたい|いろんな|いっぱい|ちゃんと|なので、|だから、|でも、|じゃない|すいません/g);
+  if (cas.length) add("look", "Conversational wording", "These words are fine in conversation but look light in a written application.", "For example: なので → そのため, いろんな → さまざまな, 頑張りたい → 貢献したい.", cas);
+
+  // 8 cliches without evidence
+  const cl = ctx(/コミュニケーション能力|責任感が(?:強|あ)|幅広い(?:経験|知識)|多岐にわたる|即戦力|貢献できると(?:確信|考え)|情熱を持って|チームワークを大切/g);
+  if (cl.length >= 2) add("look", "Claims with nothing behind them", "AI tools reach for these phrases. A screener sees them in many applications, so on their own they say little about you.", "After each one, add one fact: how many people, how often, what changed. If you cannot, delete the phrase.", cl);
+
+  // 9 template leftovers
+  const ph = ctx(/[○◯〇●]{2,}|××|XX+|\[[^\]\n]{1,30}\]|【(?:入力|会社名|氏名|あなた)[^】]*】|（(?:入力|会社名|氏名)[^）]*）|株式会社(?:サンプル|ABC)|(?:以下は|こちらは|もちろん)[^。\n]{0,20}(?:です|ます)[。！]?|ChatGPT|Lorem/g);
+  if (ph.length) add("fix", "Leftover template or AI text", "This looks like a blank that was never filled in, or a sentence written by the AI to you.", "Replace it or delete it before you send anything.", ph);
+
+  // 10 markdown
+  const md = ctx(/\*\*[^*\n]+\*\*|^#{1,4}\s|^\s*---+\s*$/gm);
+  if (md.length) add("fix", "Formatting marks copied from a chat tool", "Symbols such as ** or # are formatting codes, and they show up as symbols in Word or PDF.", "Remove them and use normal bold or headings.", md);
+
+  // 11 half-width kana, mixed digits
+  const hk = all(/[ｦ-ﾟ]{2,}/g);
+  if (hk.length) add("fix", "Half-width katakana", "ｱｲｳ style characters look like a system error in a printed document.", "Retype them as full-width katakana.", hk);
+  const fw = all(/[０-９]+/g), hw = all(/[0-9]+/g);
+  if (fw.length && hw.length) add("look", "Full-width and half-width numbers are mixed", "２０２４ and 2024 in one document look careless when printed.", "Use one kind. Half-width is easier to read.", [fw[0], hw[0]]);
+
+  // 12 characters that are not standard Japanese forms
+  const cn = ctx(/[们这说书业务员经历应该过对开关东车见习给让么为两]/g);
+  if (cn.length) add("fix", "Chinese character forms", "Some characters are the simplified Chinese form, not the Japanese one. Fonts and AI tools cause this often.", "Retype the word with a Japanese keyboard: 経歴, 業務, 対応, 開発.", cn);
+
+  // 13 abbreviated names
+  const ab = ctx(/[㈱㈲]|[（(]株[）)]/g);
+  if (ab.length) add("look", "Shortened company type", "㈱ is an abbreviation. In a resume the registered name is written out.", "Write 株式会社, before or after the name exactly as the company does.", ab);
+  if (/高校(?!生)/.test(t) && !/高等学校/.test(t)) add("look", "高校 is the short form", "Official school names use 高等学校.", "Write 〇〇高等学校. For a school outside Japan, add the country in brackets.", ctx(/高校/g));
+
+  // 14 private information
+  const pv = ctx(/配偶者|扶養(?:家族|義務)|通勤時間|宗教|信仰|本籍|家族構成|支持政党/g);
+  if (pv.length) add("look", "Private information you may not need", "The ministry’s sample form (2021) has no fields for commute time, dependants or spouse, and sex is optional.", "Leave these out unless the employer’s own form asks. You can also ask why it is needed.", pv);
+
+  // 15 emoji/exclamation
+  const ex = ctx(/[!！]|[\u{1F300}-\u{1FAFF}]/gu);
+  if (ex.length) add("fix", "Exclamation marks or emoji", "They are not used in 履歴書 or 職務経歴書.", "End the sentence with 。 If the mark is part of a company name, leave it.", ex);
+
+  // 16 very long sentences
+  const long = t.split(/[。\n]/).map(s => s.trim()).filter(s => s.length >= 90 && /[ぁ-ん]/.test(s));
+  if (long.length) add("look", `${long.length} very long sentence${long.length > 1 ? "s" : ""}`, "Sentences of 90 characters or more usually come from joining English clauses.", "Split each into two. One fact per sentence.", long.map(s => s.slice(0, 34) + "…"));
+
+  // 17 numbers in work history doc
+  if (!isR) {
+    if (!/[0-9０-９]+\s*(?:名|人|件|％|%|円|万|億|社|台|回|時間|か月|ヶ月|カ月)/.test(t))
+      add("look", "No numbers about your work", "A 職務経歴書 is read for scale: team size, volume, budget, period. We found no such figure.", "Add at least one real number per job. Do not invent one. An honest 約 (about) is fine.");
+    if (!/職務要約|職務概要|要約/.test(t))
+      add("look", "No summary at the top", "Many 職務経歴書 open with a 職務要約 of three to four lines, so that a reader knows who you are before the details.", "Add 職務要約 and say your field, years and main result.");
+  }
+  // 18 visa
+  if (!/在留資格|永住|就労ビザ|就労制限|国籍/.test(t))
+    add("look", "Nothing about permission to work", "If you are not a Japanese citizen, employers must confirm that your status lets you do the job. Saying it early can save a round of questions.", "If you want to state it, one line under 本人希望記入欄 is enough, for example 在留資格：技術・人文知識・国際業務（在留期限 2028年3月）.");
+
+  out.sort((a, b) => (a.level === "fix" ? 0 : 1) - (b.level === "fix" ? 0 : 1));
+  return out;
+}
+
+const $=i=>document.getElementById(i);
+const EX=`履歴書
+学歴
+2014年9月 University of Leeds 入学
+2017年7月 同大学 卒業
+職歴
+令和3年4月 ㈱みどり物流 入社
+志望動機
+私は御社の理念に深く共感しました。コミュニケーション能力があり、即戦力として貢献できると確信しています！
+前職では配送を担当した。なので、物流の知識があります。後輩の指導も担当した。`;
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function run(){
+ const v=$('tx').value.trim(),r=$('res');
+ if(v.length<30){r.innerHTML='<p>Paste at least a few lines of your Japanese resume first.</p>';return}
+ if(!/[ぁ-んァ-ン一-龥]/.test(v)){r.innerHTML='<p>This text has no Japanese in it. The checker reads the Japanese version of your resume.</p>';return}
+ const a=checkResume(v,document.querySelector('input[name=t]:checked').value),f=a.filter(x=>x.level==='fix').length;
+ let h=a.length?`<p class="count">${f} to fix, ${a.length-f} to look at</p>`:'<p class="count">No marks from the program</p><p>The common mistakes are not there. What is left is the part a program cannot judge: whether the content convinces.</p>';
+ h+=a.map(x=>`<div class="item"><p class="tag ${x.level}">${x.level==='fix'?'Fix this':'Look at this'}</p><h3>${x.title}</h3>${x.hits.length?'<p lang="ja">'+x.hits.map(q=>'<mark>'+esc(q)+'</mark>').join(' ')+'</p>':''}<p>${x.why}</p><p><strong>What to do:</strong> ${x.fix}</p></div>`).join('');
+ h+='<div class="item"><p>After correcting, paste it again. Then ask someone who reads Japanese to go through it once: a program cannot judge whether your story convinces.</p></div>';
+ r.innerHTML=h;
+}
+$('go').onclick=run;
+$('ex').onclick=()=>{document.querySelector('input[value=rirekisho]').checked=true;$('tx').value=EX;run()};
+</script>
+</body></html>
