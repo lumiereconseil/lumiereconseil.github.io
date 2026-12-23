@@ -133,7 +133,8 @@ footer{padding:32px 0 60px;border-top:1px solid var(--line)}
 <dt>Cancellation</dt><dd>Full refund before you send documents. No refund after the review starts, unless we fail to deliver.</dd></dl>
 </div></section>
 </main>
-<footer><div class="wrap small sub"><p>The checker follows common Japanese application conventions and the <a href="https://www.mhlw.go.jp/stf/newpage_kouseisaiyou030416.html">sample resume form of the Ministry of Health, Labour and Welfare</a>. Conventions vary by employer. If the employer gives you its own form or rules, follow those.</p>
+<footer><div class="wrap small sub"><p>The checker follows common Japanese application conventions and the <a href="https://kouseisaiyou.mhlw.go.jp/assets/pdf/jobseekers/03.pdf">sample resume form of the Ministry of Health, Labour and Welfare</a>. Conventions vary by employer. If the employer gives you its own form or rules, follow those.</p>
+<p>Read next: <a href="https://note.com/lumiereconseil/n/nc9ca7906f0d2">How to write that you left a job on a Japanese resume</a></p>
 <p>This page and the checker were made with AI tools. Lumière Conseil, December 2026.</p></div></footer>
 <script>
 // Rule engine for the Japanese resume checker. Runs only in the visitor's browser.
@@ -227,7 +228,7 @@ function checkResume(raw, type) {
 
   // 14 private information
   const pv = ctx(/配偶者|扶養(?:家族|義務)|通勤時間|宗教|信仰|本籍|家族構成|支持政党/g);
-  if (pv.length) add("look", "Private information you may not need", "The ministry’s sample form (2021) has no fields for commute time, dependants or spouse, and sex is optional.", "Leave these out unless the employer’s own form asks. You can also ask why it is needed.", pv);
+  if (pv.length) add("look", "Private information you may not need", "The ministry’s sample form has no fields for commute time, dependants or spouse, and sex is optional.", "Leave these out unless the employer’s own form asks. You can also ask why it is needed.", pv);
 
   // 15 emoji/exclamation
   const ex = ctx(/[!！]|[\u{1F300}-\u{1FAFF}]/gu);
