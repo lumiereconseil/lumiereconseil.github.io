@@ -10,6 +10,12 @@
 <meta property="og:description" content="勤務先の数と副業の金額を入れるだけで、確定申告と住民税の申告の要否を確認できます。無料・登録不要。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lumiereconseil.github.io/kakuteishinkoku.html">
+<meta property="og:site_name" content="Lumière Conseil">
+<meta property="og:image" content="https://lumiereconseil.github.io/og-kakuteishinkoku.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "確定申告は必要？副業・掛け持ちの20万円判定ツール【2026年分】", "url": "https://lumiereconseil.github.io/kakuteishinkoku.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "Lumière Conseil"}}</script>
 <style>
 :root{--navy:#1f3864;--gold:#8c6d46;--ink:#1f2733;--sub:#5a6472;--line:#d9dee6;--bg:#f6f7f9}
 *{box-sizing:border-box}
@@ -44,6 +50,7 @@ legend{font-weight:700;color:var(--navy);padding:0;margin-bottom:8px}
 .out h3{margin:0 0 10px;font-size:23px;line-height:1.45;color:var(--navy)}
 .out p{margin:0 0 12px;font-size:16px}
 [hidden]{display:none!important}
+.share .btn{border:0;font:inherit;font-weight:700;cursor:pointer;margin:0 6px 10px 0}
 </style>
 </head>
 <body>
@@ -100,10 +107,11 @@ legend{font-weight:700;color:var(--navy);padding:0;margin-bottom:8px}
 <section><div class="wrap">
 <h2>申告が必要だった方へ</h2>
 <p>「副業がある会社員の確定申告 準備キット【2026年分】」は、3月15日までの準備スケジュール、集める書類のチェックリスト、源泉徴収票を頼む文例3つ、副業の記録の付け方、納付方法をまとめたnoteの有料記事です。</p>
-<p><a class="btn" href="https://note.com/lumiereconseil/n/naf07b87b4d09">キットの無料部分を読む（全文980円）</a></p>
-<p class="note">個別の税務相談は含みません。</p>
+<p><a class="btn" href="https://lumiere-go.lumiere-conseil.workers.dev/n/naf07b87b4d09?s=web-kakuteishinkoku">キットの無料部分を読む</a></p>
+<p class="note"><span data-kit-price>全文は980円です。</span>個別の税務相談は含みません。</p>
 <h2 style="margin-top:36px">関連する無料の解説</h2>
 <ul>
+<li><a href="iryouhi.html">医療費控除とセルフメディケーション税制、どっちが得か計算する</a></li>
 <li><a href="https://note.com/lumiereconseil/n/nfdd281ce0ffe">副業の赤字で税金は戻る？</a></li>
 <li><a href="https://note.com/lumiereconseil/n/n1d1eb19be868">ふるさと納税のワンストップ特例は確定申告すると無効に？</a></li>
 <li><a href="https://note.com/lumiereconseil/n/n956a8f0aa8d1">確定申告はいつから？2026年分の期間</a></li>
@@ -116,8 +124,14 @@ legend{font-weight:700;color:var(--navy);padding:0;margin-bottom:8px}
 <p><a href="https://lumiereconseil.github.io/shimekiri.html">自分に関係する税金の締切だけを、日付順に見る（無料・カレンダーに追加できます）</a></p>
 <p class="note">高額講座の勧誘や個別の営業はしません。noteの有料記事や会員プランの案内を含みます。</p>
 </div></section>
+<section id="share-box" class="no-print"><div class="wrap">
+<h2>同じことで迷っている人に送る</h2>
+<p class="note">送られるのはこのページのリンクだけです。入力した内容は含まれません。</p>
+<p class="share"><button class="btn" type="button" data-share="line">LINEで送る</button> <button class="btn" type="button" data-share="x">Xで共有</button> <button class="btn" type="button" data-share="copy">リンクをコピー</button></p>
+<p class="note" role="status" id="share-msg"></p>
+</div></section>
 </main>
-<footer><div class="wrap">運営：Lumière Conseil（<a href="https://note.com/lumiereconseil">note</a>）。このページはAIを使って作成しています。<a href="https://lumiereconseil.github.io/">副業の損益計算ツール</a>もあります。</div></footer>
+<footer><div class="wrap">運営：Lumière Conseil（<a href="https://note.com/lumiereconseil">note</a>）。このページはAIを使って作成しています。閲覧数の集計にCloudflare Web Analyticsを使い、有料商品へのリンクは、押された回数・参照元のサイト・国を記録しています。個人を特定する情報は記録しません。<a href="https://lumiereconseil.github.io/">副業の損益計算ツール</a>もあります。</div></footer>
 <script>
 const $=i=>document.getElementById(i),v=i=>Math.max(0,Number($(i).value)||0),y=n=>Math.round(n).toLocaleString('ja-JP')+'円',r=n=>document.querySelector('input[name='+n+']:checked').value;
 function judge(d){
@@ -143,5 +157,7 @@ function run(){const n=+r('n');$('multi').hidden=n<2;
  $('h').textContent=R.t;$('b').replaceChildren(...R.m.map(x=>{const p=document.createElement('p');p.textContent=x;return p}));}
 $('f').addEventListener('input',run);run();
 </script>
+<script src="share.js"></script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "df1f1d0a88db4028a3cb1b8a48cfd6e9"}'></script>
 </body>
 </html>

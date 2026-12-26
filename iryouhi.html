@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>医療費控除とセルフメディケーション税制、どっちが得？計算ツール【2026年分】｜Lumière Conseil</title>
+<meta name="description" content="病院代と市販薬の金額を入れると、医療費控除とセルフメディケーション税制のどちらの控除が大きいか、所得税がいくら戻る目安かを計算します。源泉徴収票の3つの数字で試算。無料・登録不要。">
+<link rel="canonical" href="https://lumiereconseil.github.io/iryouhi.html">
+<meta property="og:title" content="医療費控除とセルフメディケーション税制、どっちが得？計算ツール【2026年分】">
+<meta property="og:description" content="病院代と市販薬の金額を入れるだけで、控除が大きいほうと、戻る税金の目安が分かります。無料・登録不要。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lumiereconseil.github.io/iryouhi.html">
+<meta property="og:site_name" content="Lumière Conseil">
+<meta property="og:image" content="https://lumiereconseil.github.io/og-iryouhi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "医療費控除とセルフメディケーション税制、どっちが得？計算ツール【2026年分】", "url": "https://lumiereconseil.github.io/iryouhi.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "Lumière Conseil"}}</script>
+<style>
+:root{--navy:#1f3864;--gold:#8c6d46;--ink:#1f2733;--sub:#5a6472;--line:#d9dee6;--bg:#f6f7f9}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font:17px/1.8 "Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{background:var(--navy);color:#fff;padding:44px 0 48px}
+header p{margin:0 0 8px;max-width:38em}
+.brand{font-size:15px;color:#e2c496}
+h1{font-size:clamp(27px,5vw,40px);line-height:1.4;margin:0 0 14px;text-wrap:balance}
+h2{font-size:24px;line-height:1.5;margin:0 0 14px;color:var(--navy)}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+label{display:block;font-size:15px;margin:0 0 12px}
+label span{display:block;color:var(--sub)}
+input,select{width:100%;font:inherit;padding:9px 12px;border:1px solid #9aa4b2;border-radius:6px;background:#fff;color:var(--ink);min-height:46px}
+input:focus,select:focus,a:focus-visible{outline:3px solid #b9924f;outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.out{background:var(--bg);border-radius:10px;padding:24px;align-self:start;position:sticky;top:16px}
+.out dt{font-size:15px;color:var(--sub)}
+.out dd{margin:0 0 14px;font-size:30px;font-weight:700;color:var(--navy);line-height:1.35;font-variant-numeric:tabular-nums}
+.note{font-size:15px;color:var(--sub)}
+ul{padding-left:1.3em}li{margin:6px 0}
+a{color:#1d4f9c}
+.btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;padding:13px 24px;border-radius:8px;font-weight:700}
+.btn:hover{background:#162a4c}
+footer{padding:28px 0 48px;font-size:15px;color:var(--sub)}
+@media(max-width:720px){.calc{grid-template-columns:1fr}.out{position:static}}
+fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
+legend{font-weight:700;color:var(--navy);padding:0;margin-bottom:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;font-size:16px;margin:0 0 8px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;cursor:pointer}
+.opt input{width:20px;height:20px;min-height:0;flex:none;margin:5px 0 0;accent-color:var(--navy)}
+.out h3{margin:0 0 10px;font-size:23px;line-height:1.45;color:var(--navy)}
+.out p{margin:0 0 12px;font-size:16px}
+[hidden]{display:none!important}
+.share .btn{border:0;font:inherit;font-weight:700;cursor:pointer;margin:0 6px 10px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="brand">Lumière Conseil</p>
+<h1>医療費控除と<span style="display:inline-block">セルフメディケーション税制、</span><span style="display:inline-block">どっちが得か計算する</span></h1>
+<p>使えるのは、どちらか1つだけです。出したあとに選び直すこともできません。先に両方を計算して比べます。2026年分（令和8年分）の、給与をもらっている方が対象です。入力した内容は送信されません。</p>
+</div></header>
+<main>
+<section><div class="wrap">
+<h2>2026年に払った金額を入れる</h2>
+<div class="calc">
+<form id="f" onsubmit="return false">
+<fieldset><legend>1. 病院代など（生計を一にする家族の分も合計）</legend>
+<div class="two">
+<label>医療費の合計（円）<input id="med" type="number" inputmode="numeric" min="0" placeholder="例：180000"></label>
+<label>保険金・高額療養費など（円）<input id="ins" type="number" inputmode="numeric" min="0" placeholder="なければ空欄"></label>
+</div></fieldset>
+<fieldset><legend>2. レシートに対象の表示がある市販薬</legend>
+<label>対象医薬品の合計（円）<input id="otc" type="number" inputmode="numeric" min="0" placeholder="例：25000"></label>
+<label class="opt"><input type="checkbox" id="act">申告する本人が、2026年に健康診断・人間ドック・予防接種・がん検診などのどれかを受けた</label></fieldset>
+<fieldset><legend>3. 源泉徴収票の数字</legend>
+<label>給与所得控除後の金額（円）<input id="inc" type="number" inputmode="numeric" min="0" placeholder="例：3000000"></label>
+<label>所得控除の額の合計額（円）<input id="ded" type="number" inputmode="numeric" min="0" placeholder="例：1700000"></label>
+<label>源泉徴収税額（円）<input id="tax" type="number" inputmode="numeric" min="0" placeholder="例：66300"></label>
+<label>副業など給与以外の所得（円）<span>収入から経費を引いた額。20万円以下でも、還付の申告をするときは一緒に書きます</span><input id="oth" type="number" inputmode="numeric" min="0" placeholder="なければ空欄"></label></fieldset>
+</form>
+<div class="out" aria-live="polite"><h3 id="h"></h3><dl>
+<dt>医療費控除の額</dt><dd id="o1"></dd>
+<dt>セルフメディケーション税制の控除額</dt><dd id="o2"></dd>
+<dt id="t3">所得税が戻る目安</dt><dd id="o3"></dd>
+<dt>翌年度の住民税が減る目安</dt><dd id="o4"></dd>
+</dl><div id="b"></div></div>
+</div>
+<p class="note">控除額は「戻る金額」ではなく、所得から差し引く金額です。所得税は、控除を引いた後の所得に速算表の税率と復興特別所得税（2.1％）を当てて計算し、源泉徴収税額との差を出しています。住民税は控除額の10％で計算した目安で、住民税がかからない方は減りません。住宅ローン控除などの税額控除がある方は、金額が変わります。結果は一般的な条件での試算です。最終的な判断は、税務署・市区町村・税理士に確認してください。</p>
+</div></section>
+<section><div class="wrap">
+<h2>計算に使った条件</h2>
+<ul>
+<li>医療費控除は「医療費の合計−保険金などで補てんされる金額−10万円」で、最高200万円です。総所得金額等が200万円未満の方は、10万円の代わりに総所得金額等の5％を引きます。</li>
+<li>セルフメディケーション税制は「対象医薬品の購入費−補てんされる金額−1万2,000円」で、最高8万8,000円です。このツールでは、市販薬の補てんはないものとして計算します。</li>
+<li>セルフメディケーション税制は、申告する本人が、その年に健康診断や予防接種などの「一定の取組」をしていることが条件です。</li>
+<li>2つの制度は、どちらか1つだけを選びます。申告書を出したあとに、もう一方へ変えることはできません。</li>
+<li>税金が戻る申告は、2027年1月1日から5年間出せます。2月16日を待つ必要はありません。</li>
+</ul>
+<p>保険金などは、対象になった治療の医療費までしか引きません。使い切れなかった分は、ほかの医療費から引かないでください。</p>
+<p class="note">出典：国税庁「<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1120.htm">No.1120 医療費控除</a>」「<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1129.htm">No.1129 セルフメディケーション税制</a>」「<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm">No.2260 所得税の税率</a>」「<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2030.htm">No.2030 還付申告</a>」。2026年12月27日に確認した内容です。</p>
+</div></section>
+<section><div class="wrap">
+<h2>次に確認すること</h2>
+<ul>
+<li><a href="https://lumiere-go.lumiere-conseil.workers.dev/n/n98ff4ba700f7?s=web-iryouhi">2つの制度の選び方と、出す書類・保管するもの（無料部分あり）</a></li>
+<li><a href="kakuteishinkoku.html">副業・掛け持ちがある方：確定申告が必要か確認する（無料）</a></li>
+<li><a href="shimekiri.html">自分に関係する税金の締切を、日付順に見る（無料）</a></li>
+</ul>
+</div></section>
+<section><div class="wrap">
+<h2>確定申告の準備を、一度で終わらせたい方へ</h2>
+<p>「副業がある会社員の確定申告 準備キット【2026年分】」は、医療費控除とふるさと納税を一緒に申告するときの確認点、集める書類のチェックリスト、源泉徴収票を頼む文例3つ、3月15日までの段取りを1つにまとめたnoteの記事です。</p>
+<p><a class="btn" href="https://lumiere-go.lumiere-conseil.workers.dev/n/naf07b87b4d09?s=web-iryouhi">準備キットの無料部分を読む</a></p>
+<p class="note"><span data-kit-price>全文は980円です。</span>副業がある会社員向けの内容です。個別の税務相談は含みません。</p>
+</div></section>
+<section id="share-box" class="no-print"><div class="wrap">
+<h2>同じことで迷っている人に送る</h2>
+<p class="note">送られるのはこのページのリンクだけです。入力した内容は含まれません。</p>
+<p class="share"><button class="btn" type="button" data-share="line">LINEで送る</button> <button class="btn" type="button" data-share="x">Xで共有</button> <button class="btn" type="button" data-share="copy">リンクをコピー</button></p>
+<p class="note" role="status" id="share-msg"></p>
+</div></section>
+</main>
+<footer><div class="wrap">運営：Lumière Conseil（<a href="https://note.com/lumiereconseil">note</a>）。このページはAIを使って作成しています。閲覧数の集計にCloudflare Web Analyticsを使い、有料商品へのリンクは、押された回数・参照元のサイト・国を記録しています。個人を特定する情報は記録しません。<a href="https://lumiereconseil.github.io/">副業の損益計算ツール</a>もあります。</div></footer>
+<script>
+const $=i=>document.getElementById(i),v=i=>Math.max(0,Number($(i).value)||0),y=n=>Math.round(n).toLocaleString('ja-JP')+'円';
+const R=[[1949000,.05,0],[3299000,.1,97500],[6949000,.2,427500],[8999000,.23,636000],[17999000,.33,1536000],[39999000,.4,2796000],[Infinity,.45,4796000]];
+function tax(n){const t=Math.floor(Math.max(0,n)/1000)*1000,r=R.find(x=>t<=x[0]);return Math.floor(Math.round((t*r[1]-r[2])*1021)/1000/100)*100}
+function calc(d){
+ const total=d.inc+d.oth,net=Math.max(0,d.med-d.ins),floor=Math.min(100000,Math.floor(total*.05));
+ const a=Math.min(2000000,Math.max(0,net-floor)),raw=Math.min(88000,Math.max(0,d.otc-12000)),s=d.act?raw:0;
+ const best=Math.max(a,s),kind=best===0?'none':a>=s?'med':'self';
+ const ready=d.inc>0&&d.ded>0&&d.hasTax,match=Math.abs(d.tax-tax(d.inc-d.ded))<=1000;
+ return{a,s,raw,best,kind,ready,match,diff:d.tax-tax(total-d.ded-best),res:Math.min(best,Math.max(0,total-d.ded))*.1};
+}
+function run(){
+ const d={med:v('med'),ins:v('ins'),otc:v('otc'),act:$('act').checked,inc:v('inc'),ded:v('ded'),tax:v('tax'),hasTax:$('tax').value!=='',oth:v('oth')},r=calc(d),m=[];
+ const none=!d.med&&!d.otc;
+ $('h').textContent=none?'金額を入れると結果が出ます':r.kind==='none'?'どちらの控除も0円です':r.kind==='med'?'医療費控除のほうが大きくなります':'セルフメディケーション税制のほうが大きくなります';
+ if(!none&&r.a===r.s&&r.a>0)$('h').textContent='2つの控除は同じ額です';
+ const noInc=!d.inc&&!d.oth;
+ $('o1').textContent=none||noInc?'—':y(r.a);$('o2').textContent=none?'—':y(r.s);
+ if(!none&&noInc){$('h').textContent='3番の「給与所得控除後の金額」も入れてください';m.push('医療費控除から引く額（10万円か、所得の5％）が、所得によって変わるためです。')}
+ const show=!none&&!noInc&&r.ready&&r.match&&r.best>0;
+ $('t3').textContent=show&&r.diff<0?'所得税を納める目安':'所得税が戻る目安';
+ $('o3').textContent=show?y(Math.abs(r.diff)):'—';$('o4').textContent=!none&&!noInc&&r.best>0&&d.ded>0?'約'+y(r.res):'—';
+ if(!none&&!noInc&&r.best>0&&!r.ready)m.push('戻る金額の目安を出すには、源泉徴収票の3つの数字を入れてください。');
+ if(!none&&r.ready&&!r.match)m.push('源泉徴収税額が、ほかの2つの数字から計算した額と合いません。入力の間違いのほか、住宅ローン控除がある、年末調整を受けていない、という場合に起こります。この場合、戻る金額はこのツールでは計算できません。');
+ if(!d.act&&r.raw>0)m.push('本人が健康診断や予防接種などを受けていれば、セルフメディケーション税制で'+y(r.raw)+'の控除になります。');
+ if(show&&r.diff<0)m.push('副業などの所得を加えると、医療費の控除を使っても納める側になります。'+(d.oth<=200000?'給与が1か所で年末調整を受けた方は、給与以外の所得が20万円以下なら所得税の申告は原則不要です（住民税の申告は別に必要です）。':''));
+ if(d.oth>200000)m.push('給与以外の所得が20万円を超えているため、控除の有無にかかわらず確定申告が必要になる見込みです。');
+ $('b').replaceChildren(...m.map(t=>{const p=document.createElement('p');p.textContent=t;return p}));
+}
+$('f').addEventListener('input',run);run();
+</script>
+<script src="share.js"></script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "df1f1d0a88db4028a3cb1b8a48cfd6e9"}'></script>
+</body>
+</html>
